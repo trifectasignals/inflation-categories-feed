@@ -1,0 +1,228 @@
+openapi: 3.0.3
+info:
+  title: Trifecta Signals — Free Market Feeds
+  version: 1.0.0
+  description: 'Trifecta Signals publishes free data feeds, served as plain JSON over HTTPS — no key, no signup.
+
+
+    **Trifecta Inflation Categories** (`/inflation-categories.json`): the eight major categories of
+    the U.S. Consumer Price Index, each with its BLS index level, its 1-month and 12-month percent
+    changes, and its December 2025 relative-importance weight, alongside the headline all-items
+    index. The data is the BLS CPI-U, retrieved from FRED, and the file is rebuilt monthly when a
+    new CPI release lands. Field reference and examples:
+    https://github.com/trifectasignals/inflation-categories-feed
+
+
+    Every Trifecta feed is documented on the API page: https://trifectasignals.com/api
+
+
+    Terms: the feed is free to read and display with a visible credit — "Inflation Categories by
+    Trifecta Signals" linking to https://trifectasignals.com/inflation-rate. The data is the U.S.
+    Bureau of Labor Statistics'' published CPI, provided as-is, without warranty, and is not
+    financial advice.'
+  contact:
+    name: Trifecta Signals
+    url: https://trifectasignals.com
+    email: support@trifectasignals.com
+  license:
+    name: Free to display with visible credit (see description)
+    url: https://trifectasignals.com/inflation-rate
+servers:
+- url: https://trifectasignals.com
+  description: Production
+tags:
+- name: Inflation Categories
+  description: The eight major CPI categories — index levels, changes and weights.
+paths:
+  /inflation-categories.json:
+    get:
+      tags:
+      - Inflation Categories
+      summary: Headline CPI and the eight major categories with changes and weights
+      description: 'Returns the headline all-items index and the eight major CPI categories, each
+        with its index level, 1-month and 12-month percent changes and relative-importance weight.
+        The BLS published no CPI for October 2025 (federal funding lapse), so `twelve_month.percent`
+        is null for October 2026 and `twelve_month.latest_computable` carries the September 2026
+        change.
+
+        '
+      operationId: getInflationCategories
+      responses:
+        '200':
+          description: The current Inflation Categories feed payload.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InflationCategoriesFeed'
+              example:
+                feed: Trifecta Inflation Categories
+                url: https://trifectasignals.com/inflation-rate
+                basis: monthly
+                generated_at: '2026-11-29'
+                weights_as_of: '2025-12'
+                headline:
+                  name: All items
+                  series_id: CPIAUCNS
+                  seasonally_adjusted: false
+                  index:
+                    month: '2026-10'
+                    value: 337.511
+                  one_month:
+                    percent: 0.17
+                    as_of: '2026-10'
+                  twelve_month:
+                    percent: null
+                    as_of: '2026-10'
+                    latest_computable:
+                      percent: 3.74
+                      as_of: '2026-09'
+                categories:
+                - name: Housing
+                  series_id: CPIHOSSL
+                  seasonally_adjusted: true
+                  weight_percent: 44.469
+                  index:
+                    month: '2026-10'
+                    value: 362.242
+                  one_month:
+                    percent: 0.33
+                    as_of: '2026-10'
+                  twelve_month:
+                    percent: null
+                    as_of: '2026-10'
+                    latest_computable:
+                      percent: 3.32
+                      as_of: '2026-09'
+components:
+  schemas:
+    InflationCategoriesFeed:
+      type: object
+      description: The Inflation Categories feed payload.
+      properties:
+        feed:
+          type: string
+          description: Feed name.
+          example: Trifecta Inflation Categories
+        url:
+          type: string
+          format: uri
+          description: URL of the inflation page.
+          example: https://trifectasignals.com/inflation-rate
+        basis:
+          type: string
+          description: '`monthly`.'
+          example: monthly
+        generated_at:
+          type: string
+          description: The date the file was generated (YYYY-MM-DD).
+          example: '2026-11-29'
+        source:
+          type: string
+          description: The data source — BLS CPI-U, retrieved from FRED (Federal Reserve Bank of St. Louis).
+        weights_as_of:
+          type: string
+          description: The month of the BLS relative-importance weights (YYYY-MM).
+          example: '2025-12'
+        notes:
+          type: array
+          description: Notes on seasonal adjustment, the weights, the energy treatment and the October 2025 gap.
+          items:
+            type: string
+        headline:
+          $ref: '#/components/schemas/CategoryIndex'
+        categories:
+          type: array
+          description: The eight major CPI groups, in weight order.
+          items:
+            $ref: '#/components/schemas/CategoryIndex'
+      required:
+      - feed
+      - url
+      - basis
+      - generated_at
+      - source
+      - weights_as_of
+      - notes
+      - headline
+      - categories
+    CategoryIndex:
+      type: object
+      description: One CPI index — the headline all-items index or one major category.
+      properties:
+        name:
+          type: string
+          description: Category name; `All items` for the headline.
+          example: Housing
+        series_id:
+          type: string
+          description: The FRED series id.
+          example: CPIHOSSL
+        seasonally_adjusted:
+          type: boolean
+          description: True for the eight categories; false for the headline (CPIAUCNS).
+          example: true
+        weight_percent:
+          type: number
+          description: BLS relative importance, percent of all items; present on the categories, absent on the headline.
+          example: 44.469
+        index:
+          $ref: '#/components/schemas/IndexLevel'
+        one_month:
+          $ref: '#/components/schemas/PercentChange'
+        twelve_month:
+          $ref: '#/components/schemas/TwelveMonthChange'
+      required:
+      - name
+      - series_id
+      - seasonally_adjusted
+      - index
+      - one_month
+      - twelve_month
+    IndexLevel:
+      type: object
+      description: The latest index level.
+      properties:
+        month:
+          type: string
+          description: The index month (YYYY-MM).
+          example: '2026-10'
+        value:
+          type: number
+          description: The index level.
+          example: 362.242
+      required:
+      - month
+      - value
+    PercentChange:
+      type: object
+      description: A percent change with its as-of month.
+      properties:
+        percent:
+          type: number
+          description: The percent change, rounded to two decimals.
+          example: 0.33
+        as_of:
+          type: string
+          description: The month the change belongs to (YYYY-MM).
+          example: '2026-10'
+      required:
+      - percent
+      - as_of
+    TwelveMonthChange:
+      type: object
+      description: A 12-month percent change. `percent` is null when no change exists for the month (the October 2025 CPI gap); `latest_computable` then carries the most recent computable change.
+      properties:
+        percent:
+          type: number
+          nullable: true
+          description: The 12-month percent change, or null when it cannot be computed for `as_of`.
+          example: 3.32
+        as_of:
+          type: string
+          description: The month the change belongs to (YYYY-MM).
+          example: '2026-10'
+        latest_computable:
+          $ref: '#/components/schemas/PercentChange'
+      required:
+      - percent
+      - as_of
