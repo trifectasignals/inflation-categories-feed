@@ -1,0 +1,36 @@
+name: Refresh feed snapshot
+
+# The live endpoint is the source of truth; this keeps the snapshot
+# committed in this repository (inflation-categories.json) current.
+# The underlying CPI data is monthly, so a daily check is more than
+# enough — most runs find no change and exit.
+
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the live feed
+        run: |
+          curl -fsSL "https://trifectasignals.com/inflation-categories.json" -o inflation-categories.json.tmp
+          python3 -c "import json; json.load(open('inflation-categories.json.tmp'))"
+          mv inflation-categories.json.tmp inflation-categories.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- inflation-categories.json; then
+            echo "Snapshot already current."
+            exit 0
+          fi
+          git config user.name "trifectasignals"
+          git config user.email "support@trifectasignals.com"
+          git add inflation-categories.json
+          git commit -m "Refresh feed snapshot ($(date -u +%F))"
+          git push
