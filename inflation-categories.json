@@ -2,7 +2,7 @@
  "feed": "Trifecta Inflation Categories",
  "url": "https://trifectasignals.com/inflation-rate",
  "basis": "monthly",
- "generated_at": "2026-12-09",
+ "generated_at": "2026-12-10",
  "source": "U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (CPI-U), retrieved from FRED, Federal Reserve Bank of St. Louis",
  "weights_as_of": "2025-12",
  "notes": [
@@ -17,19 +17,19 @@
   "series_id": "CPIAUCNS",
   "seasonally_adjusted": false,
   "index": {
-   "month": "2026-10",
-   "value": 337.511
+   "month": "2026-11",
+   "value": 336.04
   },
   "one_month": {
-   "percent": 0.17,
-   "as_of": "2026-10"
+   "percent": -0.44,
+   "as_of": "2026-11"
   },
   "twelve_month": {
-   "percent": null,
-   "as_of": "2026-10",
+   "percent": 3.68,
+   "as_of": "2026-11",
    "latest_computable": {
-    "percent": 3.74,
-    "as_of": "2026-09"
+    "percent": 3.68,
+    "as_of": "2026-11"
    }
   }
  },
@@ -40,19 +40,19 @@
    "seasonally_adjusted": true,
    "weight_percent": 44.469,
    "index": {
-    "month": "2026-10",
-    "value": 362.242
+    "month": "2026-11",
+    "value": 363.636
    },
    "one_month": {
-    "percent": 0.33,
-    "as_of": "2026-10"
+    "percent": 0.38,
+    "as_of": "2026-11"
    },
    "twelve_month": {
-    "percent": null,
-    "as_of": "2026-10",
+    "percent": 3.64,
+    "as_of": "2026-11",
     "latest_computable": {
-     "percent": 3.32,
-     "as_of": "2026-09"
+     "percent": 3.64,
+     "as_of": "2026-11"
     }
    }
   },
@@ -62,19 +62,19 @@
    "seasonally_adjusted": true,
    "weight_percent": 16.316,
    "index": {
-    "month": "2026-10",
-    "value": 295.893
+    "month": "2026-11",
+    "value": 289.789
    },
    "one_month": {
-    "percent": 0.33,
-    "as_of": "2026-10"
+    "percent": -2.06,
+    "as_of": "2026-11"
    },
    "twelve_month": {
-    "percent": null,
-    "as_of": "2026-10",
+    "percent": 5.72,
+    "as_of": "2026-11",
     "latest_computable": {
-     "percent": 7.77,
-     "as_of": "2026-09"
+     "percent": 5.72,
+     "as_of": "2026-11"
     }
    }
   },
@@ -84,19 +84,19 @@
    "seasonally_adjusted": true,
    "weight_percent": 14.539,
    "index": {
-    "month": "2026-10",
-    "value": 348.815
+    "month": "2026-11",
+    "value": 350.498
    },
    "one_month": {
-    "percent": 0.45,
-    "as_of": "2026-10"
+    "percent": 0.48,
+    "as_of": "2026-11"
    },
    "twelve_month": {
-    "percent": null,
-    "as_of": "2026-10",
+    "percent": 3.25,
+    "as_of": "2026-11",
     "latest_computable": {
-     "percent": 2.39,
-     "as_of": "2026-09"
+     "percent": 3.25,
+     "as_of": "2026-11"
     }
    }
   },
@@ -106,19 +106,19 @@
    "seasonally_adjusted": true,
    "weight_percent": 8.423,
    "index": {
-    "month": "2026-10",
-    "value": 595.675
+    "month": "2026-11",
+    "value": 595.47
    },
    "one_month": {
-    "percent": 0.34,
-    "as_of": "2026-10"
+    "percent": -0.03,
+    "as_of": "2026-11"
    },
    "twelve_month": {
-    "percent": null,
-    "as_of": "2026-10",
+    "percent": 1.62,
+    "as_of": "2026-11",
     "latest_computable": {
-     "percent": 1.5,
-     "as_of": "2026-09"
+     "percent": 1.62,
+     "as_of": "2026-11"
     }
    }
   },
@@ -128,19 +128,19 @@
    "seasonally_adjusted": true,
    "weight_percent": 5.846,
    "index": {
-    "month": "2026-10",
-    "value": 150.458
+    "month": "2026-11",
+    "value": 150.997
    },
    "one_month": {
-    "percent": 0.1,
-    "as_of": "2026-10"
+    "percent": 0.36,
+    "as_of": "2026-11"
    },
    "twelve_month": {
-    "percent": null,
-    "as_of": "2026-10",
+    "percent": 2.23,
+    "as_of": "2026-11",
     "latest_computable": {
-     "percent": 2.32,
-     "as_of": "2026-09"
+     "percent": 2.23,
+     "as_of": "2026-11"
     }
    }
   },
@@ -150,19 +150,19 @@
    "seasonally_adjusted": true,
    "weight_percent": 5.137,
    "index": {
-    "month": "2026-10",
-    "value": 147.128
+    "month": "2026-11",
+    "value": 147.264
    },
    "one_month": {
-    "percent": 0.82,
-    "as_of": "2026-10"
+    "percent": 0.09,
+    "as_of": "2026-11"
    },
    "twelve_month": {
-    "percent": null,
-    "as_of": "2026-10",
+    "percent": 4.25,
+    "as_of": "2026-11",
     "latest_computable": {
-     "percent": 2.82,
-     "as_of": "2026-09"
+     "percent": 4.25,
+     "as_of": "2026-11"
     }
    }
   },
@@ -172,19 +172,19 @@
    "seasonally_adjusted": true,
    "weight_percent": 2.902,
    "index": {
-    "month": "2026-10",
-    "value": 611.363
+    "month": "2026-11",
+    "value": 614.314
    },
    "one_month": {
-    "percent": 0.2,
-    "as_of": "2026-10"
+    "percent": 0.48,
+    "as_of": "2026-11"
    },
    "twelve_month": {
-    "percent": null,
-    "as_of": "2026-10",
+    "percent": 4.22,
+    "as_of": "2026-11",
     "latest_computable": {
-     "percent": 4.15,
-     "as_of": "2026-09"
+     "percent": 4.22,
+     "as_of": "2026-11"
     }
    }
   },
@@ -194,19 +194,19 @@
    "seasonally_adjusted": true,
    "weight_percent": 2.368,
    "index": {
-    "month": "2026-10",
-    "value": 136.985
+    "month": "2026-11",
+    "value": 136.872
    },
    "one_month": {
-    "percent": 0.08,
-    "as_of": "2026-10"
+    "percent": -0.08,
+    "as_of": "2026-11"
    },
    "twelve_month": {
-    "percent": null,
-    "as_of": "2026-10",
+    "percent": 3.78,
+    "as_of": "2026-11",
     "latest_computable": {
-     "percent": 3.37,
-     "as_of": "2026-09"
+     "percent": 3.78,
+     "as_of": "2026-11"
     }
    }
   }
