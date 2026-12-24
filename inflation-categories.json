@@ -2,12 +2,13 @@
  "feed": "Trifecta Inflation Categories",
  "url": "https://trifectasignals.com/inflation-rate",
  "basis": "monthly",
- "generated_at": "2026-12-22",
+ "generated_at": "2026-12-23",
  "source": "U.S. Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (CPI-U), retrieved from FRED, Federal Reserve Bank of St. Louis",
  "weights_as_of": "2025-12",
  "notes": [
   "Category indexes are seasonally adjusted; percent changes are computed from the published index levels and rounded to two decimals.",
   "The headline all-items index (CPIAUCNS) is not seasonally adjusted, as carried by the inflation page pipeline.",
+  "The core block is the all-items-less-food-and-energy index (CPILFESL), seasonally adjusted, in the same shape as the headline.",
   "Weights are the BLS relative importance of CPI-U components for December 2025 (percent of all items); the eight major groups sum to 100.",
   "Energy is not a separate category: BLS treats it as a cross-cutting index whose components already sit inside Housing and Transportation, so a separate entry would double-count.",
   "The BLS published no CPI for October 2025 (federal funding lapse), so no 12-month change exists for October 2026 in any series: twelve_month.percent is null for that month, and twelve_month.latest_computable carries the most recent computable 12-month change with its own as-of month."
@@ -29,6 +30,27 @@
    "as_of": "2026-11",
    "latest_computable": {
     "percent": 3.68,
+    "as_of": "2026-11"
+   }
+  }
+ },
+ "core": {
+  "name": "Core CPI (all items less food and energy)",
+  "series_id": "CPILFESL",
+  "seasonally_adjusted": true,
+  "index": {
+   "month": "2026-11",
+   "value": 340.732
+  },
+  "one_month": {
+   "percent": 0.24,
+   "as_of": "2026-11"
+  },
+  "twelve_month": {
+   "percent": 2.93,
+   "as_of": "2026-11",
+   "latest_computable": {
+    "percent": 2.93,
     "as_of": "2026-11"
    }
   }
